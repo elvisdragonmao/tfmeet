@@ -138,6 +138,19 @@ pnpm test
 
 GitHub Pages 設定為 Actions (`build_type: workflow`)，`public/CNAME` 指向 `tfmeet.emtech.cc`。Cloudflare DNS 使用 **DNS only** 的 CNAME `tfmeet → elvisdragonmao.github.io`，由 GitHub Pages 供應 TLS。
 
+### 選用網站分析
+
+網站分析預設關閉。自架時可在建置環境中設定下列變數，GitHub Pages 則使用同名的 GitHub Actions Repository Variables。
+
+| 變數                        | 用途                                                |
+| --------------------------- | --------------------------------------------------- |
+| `VITE_ANALYTICS_SCRIPT_URL` | Umami 或其他網站分析工具的 HTTPS 腳本網址           |
+| `VITE_UMAMI_WEBSITE_ID`     | 使用 Umami 時的網站 ID                              |
+| `VITE_ANALYTICS_DOMAINS`    | Umami 允許收集的網域，使用逗號分隔                  |
+| `VITE_GA_MEASUREMENT_ID`    | 選用的 Google Analytics 4 Measurement ID（`G-...`） |
+
+Umami 設定會排除網址的查詢字串和片段。選用 GA4 時，初始瀏覽事件只送出網域和路徑。
+
 ## 可延伸的分析
 
 現有資料還適合做同項目同組別的歷年決賽／頒獎門檻、同一批選手跨年度留存與進步率、預賽到決賽的穩定度、學校的人才培育與轉銜，以及已知風速條件下的成績差異。這些分析須控制賽事層級、年齡、規格、有效樣本與候選身分，不能把參賽者更換直接解讀為訓練效果。
